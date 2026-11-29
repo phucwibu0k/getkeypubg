@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Key của bạn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Oswald:wght@500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0d0e0b;
+    --panel:rgba(24,26,20,.94);
+    --amber:#f2a900;
+    --text:#e8e2d0;
+    --muted:#9b9684;
+    --border:rgba(210,195,155,.22);
+    --soft-border:rgba(210,195,155,.12);
+    --red:#c83e3b;
+    --green:#82c94e;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{min-height:100%}
+  body{
+    background:
+      radial-gradient(circle at 50% 18%,rgba(242,169,0,.09) 0%,transparent 48%),
+      radial-gradient(circle at 82% 84%,rgba(92,99,64,.14) 0%,transparent 45%),
+      linear-gradient(160deg,#0b0c09 0%,#151711 50%,#0e0f0c 100%);
+    color:var(--text);
+    font-family:'Chakra Petch',sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(232,226,208,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(232,226,208,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at center,rgba(0,0,0,.85) 20%,rgba(0,0,0,.15) 85%);
+    pointer-events:none;
+    z-index:0;
+  }
+  body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.78) 100%),
+      repeating-linear-gradient(118deg,transparent 0 110px,rgba(255,255,255,.018) 110px 111px,transparent 111px 230px),
+      repeating-linear-gradient(24deg,transparent 0 165px,rgba(0,0,0,.14) 165px 166px,transparent 166px 340px);
+    pointer-events:none;
+    z-index:0;
+  }
+  .grain-overlay{
+    position:fixed;
+    inset:0;
+    opacity:.065;
+    pointer-events:none;
+    z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .card{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:500px;
+    text-align:center;
+    padding:34px 28px 30px;
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:linear-gradient(155deg,rgba(46,49,38,.45) 0%,rgba(22,24,18,.95) 38%,rgba(16,18,13,.98) 100%);
+    box-shadow:
+      0 28px 70px rgba(0,0,0,.75),
+      inset 0 0 42px rgba(0,0,0,.65),
+      inset 0 1px 0 rgba(255,235,190,.12);
+    animation:popIn .45s ease;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;
+    height:6px;
+    background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,#171813 10px 20px);
+    opacity:.88;
+    border-bottom:1px solid rgba(0,0,0,.8);
+  }
+  .card::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(127deg,transparent 14%,rgba(255,245,220,.045) 14.3%,transparent 14.7%),
+      linear-gradient(38deg,transparent 68%,rgba(255,245,220,.04) 68.2%,transparent 68.5%),
+      linear-gradient(164deg,transparent 42%,rgba(0,0,0,.35) 42.3%,transparent 42.8%);
+    pointer-events:none;
+    z-index:2;
+  }
+  .card>*{position:relative;z-index:3}
+
+  .rivet{
+    position:absolute;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#737060,#2b2c24 70%);
+    border:1px solid rgba(0,0,0,.85);
+    box-shadow:0 1px 0 rgba(255,255,255,.12);
+    z-index:4;
+  }
+  .rivet.tl{top:14px;left:12px}
+  .rivet.tr{top:14px;right:12px}
+  .rivet.bl{bottom:12px;left:12px}
+  .rivet.br{bottom:12px;right:12px}
+
+  .badge{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    font-weight:700;
+    color:var(--amber);
+    letter-spacing:2.2px;
+    text-transform:uppercase;
+    border:1px solid rgba(242,169,0,.45);
+    padding:5px 12px;
+    border-radius:2px;
+    margin-bottom:20px;
+    background:rgba(242,169,0,.08);
+  }
+
+  .bio-avatar{
+    width:110px;
+    height:110px;
+    margin:0 auto 20px;
+    padding:5px;
+    border-radius:6px;
+    background:linear-gradient(135deg,#5b5848 0%,#262820 45%,#8c6914 100%);
+    border:1px solid rgba(242,169,0,.5);
+    box-shadow:0 14px 32px rgba(0,0,0,.65),0 0 24px rgba(242,169,0,.14),inset 0 0 10px rgba(0,0,0,.7);
+    transform:rotate(-1.5deg);
+  }
+  .bio-frame{
+    width:100%;
+    height:100%;
+    border-radius:3px;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,.8);
+    background:#12130f;
+    display:grid;
+    place-items:center;
+    position:relative;
+  }
+  .bio-frame::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 45%,rgba(0,0,0,.35));
+    pointer-events:none;
+  }
+  .bio-frame img{width:100%;height:100%;object-fit:cover;display:none;filter:contrast(1.06) saturate(.92)}
+  .bio-fallback{
+    font-family:'Oswald',sans-serif;
+    font-size:28px;
+    font-weight:700;
+    color:var(--amber);
+    letter-spacing:3px;
+  }
+
+  .ring{
+    width:52px;height:52px;
+    border-radius:4px;
+    border:1px solid rgba(242,169,0,.4);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 14px;
+    font-size:24px;
+    background:rgba(242,169,0,.08);
+    box-shadow:inset 0 0 16px rgba(0,0,0,.55);
+  }
+  h1{
+    font-family:'Oswald',sans-serif;
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:2.4px;
+    text-transform:uppercase;
+    color:var(--text);
+    margin-bottom:6px;
+    text-shadow:0 2px 0 #090a07;
+  }
+  .sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+
+  .key-box{
+    background:#0d0e0a;
+    border:1px solid rgba(242,169,0,.55);
+    border-radius:3px;
+    padding:16px 16px;
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+    transition:transform .16s,background .16s,border-color .16s,box-shadow .16s;
+    box-shadow:inset 0 2px 12px rgba(0,0,0,.75);
+  }
+  .key-box:hover{
+    background:#141610;
+    border-color:var(--amber);
+    box-shadow:0 8px 24px rgba(242,169,0,.16),inset 0 2px 12px rgba(0,0,0,.75);
+    transform:translateY(-1px);
+  }
+  .key-text{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:19px;
+    font-weight:700;
+    color:var(--amber);
+    flex:1;
+    text-align:left;
+    letter-spacing:1.4px;
+    word-break:break-all;
+  }
+  .copy-svg{width:21px;height:21px;color:var(--amber);flex-shrink:0}
+
+  .hint{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:24px;
+    letter-spacing:.8px;
+  }
+  .hint.ok{color:var(--green)}
+
+  .btn-claim{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:14px 24px;
+    background:linear-gradient(180deg,#f5b418 0%,#d99200 55%,#b87700 100%);
+    border:1px solid #ffd25a;
+    border-radius:3px;
+    color:#14120c;
+    font-family:'Oswald',sans-serif;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:2.2px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:all .16s;
+    margin-bottom:16px;
+    box-shadow:0 6px 22px rgba(242,169,0,.22),inset 0 1px 0 rgba(255,255,255,.38);
+  }
+  .btn-claim:hover{
+    background:linear-gradient(180deg,#ffc334 0%,#e69d00 60%,#c48000 100%);
+    box-shadow:0 10px 28px rgba(242,169,0,.32);
+    transform:translateY(-1px);
+  }
+  .btn-claim:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+  .btn-back{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:11px 24px;
+    background:linear-gradient(180deg,#2a2e22 0%,#1d2017 100%);
+    border:1px solid var(--border);
+    border-radius:3px;
+    color:var(--text);
+    font-family:'Oswald',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:1.4px;
+    text-decoration:none;
+    text-transform:uppercase;
+    transition:all .16s;
+  }
+  .btn-back:hover{
+    border-color:var(--amber);
+    color:var(--amber);
+    transform:translateY(-1px);
+  }
+
+  .err-ring{
+    width:56px;height:56px;
+    border-radius:4px;
+    border:1px solid rgba(200,62,59,.65);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    box-shadow:0 0 26px rgba(200,62,59,.2);
+    background:rgba(200,62,59,.12);
+    margin:0 auto 16px;
+  }
+  .err-title{
+    font-family:'Oswald',sans-serif;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--red);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .err-msg{color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.55}
+
+  .loading{display:flex;flex-direction:column;align-items:center;width:100%}
+  .success-content{display:none}
+  .error-box{display:none;flex-direction:column;align-items:center}
+
+  @keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+  @media (max-width:520px){
+    body{padding:14px}
+    .card{padding:28px 18px 24px}
+    .bio-avatar{width:96px;height:96px}
+    h1{font-size:26px}
+    .key-text{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<div class="grain-overlay" aria-hidden="true"></div>
+<div class="card">
+  <span class="rivet tl" aria-hidden="true"></span>
+  <span class="rivet tr" aria-hidden="true"></span>
+  <span class="rivet bl" aria-hidden="true"></span>
+  <span class="rivet br" aria-hidden="true"></span>
+
+  <div class="badge">AIRDROP // TOKEN TERMINAL</div>
+  <div class="bio-avatar" aria-label="Ảnh bio">
+    <div class="bio-frame">
+      <img id="bioImage" alt="Ảnh bio" onerror="showBioFallback()"/>
+      <span class="bio-fallback" id="bioFallback">PUBG</span>
+    </div>
+  </div>
+  <div class="loading" id="claimEl">
+    <div class="ring">🔑</div>
+    <h1>Key đã sẵn sàng</h1>
+    <p class="sub">Nhấn nút bên dưới để mở hòm &amp; nhận key của token này</p>
+    <button class="btn-claim" id="btnClaim" onclick="claimKey()">Lấy key</button>
+    <a class="btn-back" href="/">← Về trang chủ</a>
+  </div>
+  <div class="success-content" id="successEl">
+    <div class="ring">📦</div>
+    <h1>Key của bạn</h1>
+    <p class="sub">Sao chép và sử dụng key bên dưới</p>
+    <div class="key-box" onclick="copyKey()">
+      <span class="key-text" id="keyText">—</span>
+      <svg class="copy-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </div>
+    <p class="hint" id="copyHint">Nhấn vào key để sao chép</p>
+    <a class="btn-back" href="/">← Về trang chủ</a>
+  </div>
+  <div class="error-box" id="errorEl">
+    <div class="err-ring">⚠️</div>
+    <div class="err-title">Thất Bại</div>
+    <p class="err-msg" id="errorMsg">Token không hợp lệ hoặc đã hết hạn.</p>
+    <a class="btn-back" href="/">← Về trang chủ</a>
+  </div>
+</div>
+<script>
+  function readToken(){
+    const queryToken=new URLSearchParams(location.search).get('token');
+    if(queryToken) return queryToken;
+    const pathMatch=location.pathname.match(/^\/k\/([^/?#]+)$/);
+    return pathMatch?decodeURIComponent(pathMatch[1]):'';
+  }
+  const token = readToken();
+  async function loadSiteInfo(){
+    try{
+      const res=await fetch('/api.php?action=site-info');
+      const d=await res.json();
+      setBioImage(d.bioImageUrl||'');
+      if(d.siteName) document.title='Key của bạn - '+d.siteName;
+    }catch(e){ setBioImage(''); }
+  }
+  function showBioFallback(){
+    const img=document.getElementById('bioImage');
+    const fallback=document.getElementById('bioFallback');
+    img.removeAttribute('src');
+    img.style.display='none';
+    fallback.style.display='';
+  }
+  function setBioImage(url){
+    const clean=String(url||'').trim();
+    if(!clean){showBioFallback();return;}
+    const img=document.getElementById('bioImage');
+    const fallback=document.getElementById('bioFallback');
+    img.style.display='block';
+    fallback.style.display='none';
+    img.src=clean;
+  }
+  async function init(){
+    if(!token){showError('Không tìm thấy token trong URL.');return;}
+    document.getElementById('claimEl').style.display='flex';
+  }
+  async function claimKey(){
+    if(!token){showError('Không tìm thấy token trong URL.');return;}
+    const btn=document.getElementById('btnClaim');
+    const oldText=btn.textContent;
+    btn.disabled=true;
+    btn.textContent='Đang lấy key...';
+    try{
+      const res=await fetch('/api.php?action=reveal-key&token='+encodeURIComponent(token));
+      const d=await res.json();
+      if(d.success){
+        document.getElementById('keyText').textContent=d.key;
+        document.getElementById('claimEl').style.display='none';
+        document.getElementById('successEl').style.display='block';
+      } else showError(d.message||'Token không hợp lệ.');
+    }catch(e){ showError('Không thể kết nối server.'); }
+    btn.disabled=false;
+    btn.textContent=oldText;
+  }
+  function showError(msg){
+    document.getElementById('claimEl').style.display='none';
+    document.getElementById('errorMsg').textContent=msg;
+    document.getElementById('errorEl').style.display='flex';
+  }
+  function copyKey(){
+    const key=document.getElementById('keyText').textContent;
+    const onCopied=()=>{
+      const h=document.getElementById('copyHint');
+      h.textContent='✓ Đã sao chép!'; h.classList.add('ok');
+      setTimeout(()=>{h.textContent='Nhấn vào key để sao chép';h.classList.remove('ok');},2000);
+    };
+    navigator.clipboard.writeText(key).then(onCopied).catch(()=>{
+      const el=document.getElementById('keyText');
+      const range=document.createRange(); range.selectNode(el);
+      window.getSelection().removeAllRanges(); window.getSelection().addRange(range);
+      document.execCommand('copy');
+      window.getSelection().removeAllRanges();
+      onCopied();
+    });
+  }
+  loadSiteInfo();
+  init();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+name = "getkeypubg-token-cleanup"
+main = "workers/cleanup-tokens.js"
+compatibility_date = "2026-06-13"
+workers_dev = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "getkeypubg_prod"
+database_id = "11407ac9-ac4b-41a6-a3e4-ed59a685c87c"
+
+[triggers]
+crons = ["0 * * * *", "0 17 * * *"]
